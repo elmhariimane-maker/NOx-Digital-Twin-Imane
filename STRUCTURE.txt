@@ -1,0 +1,6 @@
+app.py : interface Streamlit interactive (lancement direct)
+LANCER.bat : installation + lancement Windows automatique
+README_DEMARRAGE.txt : procédure exacte
+main.py et modules .py : chaîne académique du projet fournie dans votre ZIP
+requirements.txt : dépendances interface + calcul scientifique
+simulateurs.py : à ajouter depuis le fichier officiel de l'enseignant (absent de l'archive reçue)
