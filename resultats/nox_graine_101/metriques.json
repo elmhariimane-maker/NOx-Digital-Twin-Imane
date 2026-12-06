@@ -1,0 +1,206 @@
+{
+ "procede": "nox",
+ "graine": 101,
+ "blocs": [
+  1872,
+  832,
+  1457
+ ],
+ "regresseurs": [
+  "FO1(k-0)",
+  "FO2(k-0)",
+  "FO3(k-0)",
+  "FO4(k-0)",
+  "FO5(k-0)",
+  "FO6(k-0)",
+  "FG1(k-0)",
+  "FG2(k-0)",
+  "FG3(k-0)",
+  "FG4(k-0)",
+  "FG5(k-0)",
+  "FG6(k-0)",
+  "FG7(k-0)",
+  "FG8(k-0)",
+  "FG9(k-0)",
+  "FG10(k-0)",
+  "FG11(k-0)",
+  "FG12(k-0)"
+ ],
+ "retenu": "MLP",
+ "rmse_validation": {
+  "Lin\u00e9aire": 19.01544637004957,
+  "MLP": 6.3238837999464765
+ },
+ "neurones_rmse_validation": {
+  "2": 7.101894815877241,
+  "4": 5.766067769284101,
+  "8": 5.9061144489844075,
+  "11": 6.3238837999464765,
+  "16": 6.16537804398242,
+  "24": 7.004147255201732
+ },
+ "lineaire": {
+  "R": 0.9727686958875568,
+  "RMSE": 16.030788374725603,
+  "MAE": 12.568084250423112,
+  "biais": 1.2643634465453553
+ },
+ "mlp": {
+  "R": 0.998618761281536,
+  "RMSE": 3.609958067692545,
+  "MAE": 2.696664755311929,
+  "biais": 0.8502785838065409
+ },
+ "criteres": [
+  {
+   "critere": "R sur le bloc de contr\u00f4le",
+   "valeur": 0.998618761281536,
+   "exigence": ">= 0.9",
+   "ok": true
+  },
+  {
+   "critere": "RMSE",
+   "valeur": 3.609958067692545,
+   "exigence": "<= 15.0",
+   "ok": true
+  },
+  {
+   "critere": "Gain RMSE vs lin\u00e9aire",
+   "valeur": 4.440713181184497,
+   "exigence": ">= 1.05",
+   "ok": true
+  },
+  {
+   "critere": "|biais| / \u00e9cart-type de y",
+   "valeur": 0.012738880664848514,
+   "exigence": "<= 0.2",
+   "ok": true
+  }
+ ],
+ "echelons": [
+  {
+   "essai": "+1 t/h sur FO1 \u00e0 FO3",
+   "gain_reel": 35.30967293682701,
+   "gain_modele": 38.63518462626672,
+   "ratio": 1.0941813223642547,
+   "ok": true
+  },
+  {
+   "essai": "+2 kNm3/h sur FG1 \u00e0 FG4",
+   "gain_reel": 34.77152584082714,
+   "gain_modele": 39.79838634451298,
+   "ratio": 1.144568303579693,
+   "ok": true
+  }
+ ],
+ "supervision": {
+  "calibration": {
+   "mu": 0.6560927083881296,
+   "sigma": 5.925604558178194,
+   "k": 1.0,
+   "h": 20.0,
+   "z_max": 3.0
+  },
+  "fausse_alarme_nominal": null,
+  "pannes": {
+   "maintenance": {
+    "detectee": true,
+    "delai_ech": 0,
+    "rmse_publie": 2.6505685067314992,
+    "rmse_analyseur_seul": null
+   },
+   "biais": {
+    "detectee": true,
+    "delai_ech": 10,
+    "rmse_publie": 5.34960158043948,
+    "rmse_analyseur_seul": 29.912910925685374
+   },
+   "derive": {
+    "detectee": true,
+    "delai_ech": 67,
+    "rmse_publie": 4.353831131338893,
+    "rmse_analyseur_seul": 41.15020312805533
+   },
+   "gel": {
+    "detectee": true,
+    "delai_ech": 11,
+    "rmse_publie": 3.860886363008186,
+    "rmse_analyseur_seul": 211.96077410184625
+   }
+  }
+ },
+ "valide": true,
+ "innovations": {
+  "comite": {
+   "R": 0.9991644971607875,
+   "RMSE": 2.843335111297172,
+   "MAE": 2.067669057222186,
+   "biais": 0.7639447267603953
+  },
+  "q90": 9.555628867043197,
+  "q99": 15.071986687266701,
+  "couverture_90": 0.9162663006177076,
+  "couverture_99": 0.9897048730267674,
+  "spearman_icc_erreur": -0.13257437190370663,
+  "par_niveau": {
+   "haute": {
+    "points": 1427,
+    "erreur_moyenne": 4.370761663810041
+   },
+   "moyenne": {
+    "points": 30,
+    "erreur_moyenne": 6.691902084698246
+   },
+   "faible": {
+    "points": 0,
+    "erreur_moyenne": null
+   }
+  },
+  "fausse_alarme_k_sur_n": null,
+  "pannes_cusum_vs_k_sur_n": {
+   "maintenance": {
+    "cusum": null,
+    "k_sur_n": null
+   },
+   "biais": {
+    "cusum": 410,
+    "k_sur_n": 402
+   },
+   "derive": {
+    "cusum": 470,
+    "k_sur_n": 469
+   },
+   "gel": {
+    "cusum": 410,
+    "k_sur_n": 404
+   }
+  },
+  "importance_permutation": {
+   "FG3(k-0)": 24.27039385915905,
+   "FO3(k-0)": 17.780093917752026,
+   "FG8(k-0)": 12.468673870245913,
+   "FG9(k-0)": 5.297351265223536,
+   "FO1(k-0)": 5.156052619112733,
+   "FG1(k-0)": 4.886334068093185,
+   "FG7(k-0)": 3.799343826167637,
+   "FG2(k-0)": 2.8105619936698183,
+   "FG5(k-0)": 2.6569933919341224,
+   "FG12(k-0)": 2.2092770513143725,
+   "FO2(k-0)": 2.1940112328678625,
+   "FG11(k-0)": 1.8561114184384429,
+   "FO5(k-0)": 1.6166184531545074,
+   "FG4(k-0)": 1.2480679021763241,
+   "FG6(k-0)": 1.1143640506678485,
+   "FO4(k-0)": 0.9241475642551225,
+   "FG10(k-0)": 0.7568010599818568,
+   "FO6(k-0)": 0.3695664925220049
+  },
+  "sensibilite_locale": {
+   "FG3(k-0)": 8.923930875554216,
+   "FO3(k-0)": 29.338257328741175,
+   "FG8(k-0)": -13.793476581144619,
+   "FG9(k-0)": 1.6109526915874197,
+   "FO1(k-0)": 4.152703195541813
+  }
+ }
+}

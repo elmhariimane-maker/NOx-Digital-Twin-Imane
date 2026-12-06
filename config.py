@@ -3,7 +3,7 @@
 Remplacez GRAINE par votre numéro d'étudiant : vous aurez votre propre jeu de données.
 Les critères sont fixés AVANT de regarder les résultats et ne sont jamais modifiés ensuite.
 """
-GRAINE = 0          # <-- votre numéro d'étudiant (0 à 4 = réservé aux exemples du tutoriel)
+GRAINE = 5         # <-- votre numéro d'étudiant (0 à 4 = réservé aux exemples du tutoriel)
 PROCEDE = "nox"     # "nox", "ron", "sru" ou "c4" : le procédé attribué à votre groupe
 
 REGLAGES = {
